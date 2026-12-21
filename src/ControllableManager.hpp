@@ -1,10 +1,7 @@
 #pragma once
-<<<<<<< HEAD
 #include <Geode/Geode.hpp>
 #include <optional>
 #include <unordered_set>
-=======
->>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
 #include "enums.hpp"
 
 using namespace controllable;
@@ -48,7 +45,6 @@ public:
     float m_editingTextRepeatTimer;
     float m_scrollTime;
 
-<<<<<<< HEAD
     // unsnapped percentage of the geode::SliderNode being adjusted
     std::optional<float> m_sliderPercent;
 
@@ -58,8 +54,6 @@ public:
     // keys that have been passed on to gd and not released yet
     std::unordered_set<int> m_heldKeys;
 
-=======
->>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
     // shader + settings stuff
     void updateSettings();
     void updateShaders();
@@ -78,10 +72,7 @@ public:
     void depressButton(GamepadButton button, bool allowFallback = true);
 
     void fallbackToGD(GamepadButton button, GamepadDirection direction, bool down);
-<<<<<<< HEAD
     void sendKeyToGD(cocos2d::enumKeyCodes key, bool down);
-=======
->>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
 
     void updateDrawNode();
 };

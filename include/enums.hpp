@@ -1,8 +1,5 @@
 #pragma once
-<<<<<<< HEAD
 #include <Geode/cocos/cocoa/CCGeometry.h>
-=======
->>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
 
 namespace controllable {
 
@@ -43,11 +40,7 @@ enum class FocusInteractionType {
 };
 
 enum class FocusableNodeType {
-<<<<<<< HEAD
     Unknown, Button, TextInput, DialogLayer, Slider
-=======
-    Unknown, Button, TextInput, DialogLayer
->>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
 };
 
 

@@ -10,9 +10,3 @@ bool g_isEditingText = false;
 bool g_isUsingController = false;
 
 DebugInformation g_debugInformation = {};
-<<<<<<< HEAD
-=======
-
-cocos2d::SEL_SCHEDULE g_ckCallback = nullptr;
-cocos2d::CCObject* g_ckTarget = nullptr;
->>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072

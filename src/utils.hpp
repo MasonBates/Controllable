@@ -1,9 +1,6 @@
 #pragma once
-<<<<<<< HEAD
 #include <Geode/Geode.hpp>
 #include <chrono>
-=======
->>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
 #include "enums.hpp"
 
 using namespace controllable;
@@ -30,7 +27,6 @@ bool canFocus(cocos2d::CCNode* node, bool doOffscreenChecks);
 bool isPlayingLevel();
 bool isKeybindPopupOpen();
 
-<<<<<<< HEAD
 // whether this input should go to gd (or a keybind popup) instead of being used
 // to navigate
 bool shouldPassToGD(GamepadDirection direction);
@@ -38,8 +34,6 @@ bool shouldPassToGD(GamepadButton button);
 
 bool isControllerKey(cocos2d::enumKeyCodes key);
 
-=======
->>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
 bool isNodeOffscreen(cocos2d::CCNode* node);
 bool isNodeClipped(cocos2d::CCNode* node);
 
@@ -53,14 +47,10 @@ cocos2d::CCNode* findNavArrow(NavigationArrowType type);
 bool interactWithFocusableElement(cocos2d::CCNode* node, FocusInteractionType interaction);
 
 FocusableNodeType getFocusableNodeType(cocos2d::CCNode* node);
-<<<<<<< HEAD
 bool isSlider(cocos2d::CCNode* node);
 float snapSliderPercent(geode::SliderNode* slider, float percent);
 
 void moveTextCaret(cocos2d::enumKeyCodes key);
-=======
-bool buttonIsActuallySliderThumb(cocos2d::CCNode* button);
->>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
 
 bool shouldTreatParentAsImportant(cocos2d::CCNode* child);
 bool shouldNotTreatAsPopup(cocos2d::CCNode* child);

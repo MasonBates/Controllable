@@ -9,11 +9,7 @@ compatible with every mod on the index, out of the box! This mod adds:
 - Proper shoulder button scrolling support through paginated screens
 - Proper right joystick scrolling through scrollable lists
 - Proper text input support, (as well as general text input bugfixes)
-<<<<<<< HEAD
 - Support for keybinds from both GD and other mods
-=======
-- Extended support for Custom Keybinds
->>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
 - Fixes for broken slider textures
 - Extra support for modded UI for maximum ease-of-use!
 

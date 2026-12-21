@@ -1,9 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-<<<<<<< HEAD
 set(CMAKE_CXX_STANDARD 23)
-=======
-set(CMAKE_CXX_STANDARD 20)
->>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 if (IOS)

@@ -19,12 +19,8 @@ Note that all of these are prefixed with the mod id,
 
 - `is-focusable`
     - Marks that the node is focusable
-<<<<<<< HEAD
     - Set on `CCMenuItem`, `CCTextInputNode`, `DialogLayer`, `geode::Button`,
     `geode::Toggler`, `geode::TextInput` and `geode::SliderNode`
-=======
-    - Set on `CCMenuItem`, `CCTextInputNode` and `DialogLayer`
->>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
 
 - `should-not-focus`
     - Marks that the button should not be focusable
@@ -32,20 +28,13 @@ Note that all of these are prefixed with the mod id,
 
 - `is-button`
     - Marks that the node should be treated as a button and will be assumed to 
-<<<<<<< HEAD
     be able to be casted to `CCMenuItem` or `geode::Button` (since `activate`,
     `selected` and `unselected` will be called on it)
     - Set on `CCMenuItem`, `geode::Button` and `geode::Toggler`
-=======
-    be able to be casted to `CCMenuItem` (since `activate`, `selected` and
-    `unselected` will be called on it)
-    - Set on `CCMenuItem`
->>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
 
 - `is-text-input`
     - Marks that the node should be treated as a text input, and will be assumed
     to be able to be casted to `CCTextInputNode` (though interactions happen
-<<<<<<< HEAD
     through simulated touch, it still gets casted to call the virtual) or
     `geode::TextInput`
     - Set on `CCTextInputNode` and `geode::TextInput`
@@ -54,10 +43,6 @@ Note that all of these are prefixed with the mod id,
     - Marks that the node should be treated as a slider, and will be assumed to
     be able to be casted to `geode::SliderNode`
     - Set on `geode::SliderNode`, but not on `SliderThumb` since that is a button
-=======
-    through simulated touch, it still gets casted to call the virtual)
-    - Set on `CCTextInputNode`
->>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
 
 - `is-dialog-layer`
     - Marks that the node should be treated as a dialog layer, and will be
@@ -71,15 +56,6 @@ Note that all of these are prefixed with the mod id,
     mode, instead of seeing if the layer has no found buttons first
     - Set on `GJDropDownLayer`
 
-<<<<<<< HEAD
-=======
-- `is-special-and-important-notification-node`
-    - Marks that the node to be set for CCDirector notification node is from
-    this mod, and should be allowed to be set
-    - Set on any notification nodes this mod uses, but please **don't** set this
-    on your notification nodes as it will **break both mods**!
-
->>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
 - `force-shadowed-selection`
     - Marks that the **parent** of this sprite (which should be a `CCMenuItem`),
     when the outline is drawn, to force it to include shadow (likely because

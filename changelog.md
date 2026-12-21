@@ -1,5 +1,4 @@
 # Controllable
-<<<<<<< HEAD
 ## v1.1.0
 - Update to Geometry Dash 2.2091 and Geode v6
 - Add support for Geode's new buttons, toggles, text inputs and sliders
@@ -9,8 +8,6 @@ longer disappear
 - **For developers:** headers are now included without `include/`, for example
 `<undefined0.controllable/Controllable.hpp>`
 
-=======
->>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
 ## v1.0.7
 - Improve performance when scrolling through lists, opening new popups and going to new scenes
 - Improve quality of codebase
