@@ -94,6 +94,36 @@
             "name": "Reverse Scroll",
             "default": false
         },
+        "navigation-button-scroll": {
+            "type": "bool",
+            "name": "Scroll With Face Buttons",
+            "description": "Hold <cy>Y</c> or <cy>R3</c> to scroll down, and <cy>X</c> or <cy>L3</c> to scroll up, the same as holding the right joystick.",
+            "default": true
+        },
+        "navigation-repeat": {
+            "type": "bool",
+            "name": "Hold to Repeat",
+            "description": "Holding a direction on the d-pad or left joystick keeps moving the selection.",
+            "default": true
+        },
+        "navigation-repeat-delay": {
+            "type": "float",
+            "name": "Repeat Delay",
+            "description": "How long (in seconds) a direction has to be held before the selection starts moving again.",
+            "default": 0.4,
+            "min": 0.1,
+            "max": 1.0,
+            "control": { "arrows": false }
+        },
+        "navigation-repeat-interval": {
+            "type": "float",
+            "name": "Repeat Interval",
+            "description": "How long (in seconds) to wait between each move after that.",
+            "default": 0.12,
+            "min": 0.03,
+            "max": 0.5,
+            "control": { "arrows": false }
+        },
 
         "controller-title": {
             "type": "title",

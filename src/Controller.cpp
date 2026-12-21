@@ -34,17 +34,46 @@ GamepadDirection Controller::directionPressed() {
     float deadzone = cl::Manager::get().m_controllerJoystickDeadzone;
 
     // joystick
-    if (m_state.m_joyLeftY > deadzone) return GamepadDirection::JoyUp;
-    if (m_state.m_joyLeftY < -deadzone) return GamepadDirection::JoyDown;
-    if (m_state.m_joyLeftX < -deadzone) return GamepadDirection::JoyLeft;
-    if (m_state.m_joyLeftX > deadzone) return GamepadDirection::JoyRight;
+    auto left = joystickDirection(
+        m_state.m_joyLeftX, m_state.m_joyLeftY, deadzone,
+        GamepadDirection::JoyUp, GamepadDirection::JoyDown,
+        GamepadDirection::JoyLeft, GamepadDirection::JoyRight
+    );
+    if (left != GamepadDirection::None) return left;
 
-    if (m_state.m_joyRightY > deadzone) return GamepadDirection::SecondaryJoyUp;
-    if (m_state.m_joyRightY < -deadzone) return GamepadDirection::SecondaryJoyDown;
-    if (m_state.m_joyRightX < -deadzone) return GamepadDirection::SecondaryJoyLeft;
-    if (m_state.m_joyRightX > deadzone) return GamepadDirection::SecondaryJoyRight;
+    return joystickDirection(
+        m_state.m_joyRightX, m_state.m_joyRightY, deadzone,
+        GamepadDirection::SecondaryJoyUp, GamepadDirection::SecondaryJoyDown,
+        GamepadDirection::SecondaryJoyLeft, GamepadDirection::SecondaryJoyRight
+    );
+}
 
-    return GamepadDirection::None;
+GamepadDirection Controller::joystickDirection(
+    float x, float y, float deadzone,
+    GamepadDirection up, GamepadDirection down, GamepadDirection left, GamepadDirection right
+) {
+    bool held = m_lastDirection == up || m_lastDirection == down
+        || m_lastDirection == left || m_lastDirection == right;
+
+    // once a direction is held it has to come back a bit further to be let go,
+    // else resting the joystick right on the deadzone would press it over and
+    // over
+    float threshold = held ? deadzone * .75f : deadzone;
+    float absX = std::abs(x);
+    float absY = std::abs(y);
+    if (std::max(absX, absY) <= threshold) return GamepadDirection::None;
+
+    // same with diagonals, keep the held direction unless the other axis is
+    // clearly stronger
+    if (held) {
+        bool vertical = m_lastDirection == up || m_lastDirection == down;
+        float along = vertical ? (m_lastDirection == up ? y : -y) : (m_lastDirection == right ? x : -x);
+        float across = vertical ? absX : absY;
+        if (along > threshold && across < along * 1.3f) return m_lastDirection;
+    }
+
+    if (absY >= absX) return y > 0.f ? up : down;
+    return x > 0.f ? right : left;
 }
 
 GamepadButton Controller::gamepadButtonPressed() {

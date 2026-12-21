@@ -23,6 +23,10 @@ public:
     // navigation settings
     float m_navigationCaretRepeatInterval;
     bool m_navigationReverseScroll;
+    bool m_navigationButtonScroll;
+    bool m_navigationRepeat;
+    float m_navigationRepeatDelay;
+    float m_navigationRepeatInterval;
 
     // controller settings
     float m_controllerTriggerDeadzone;
@@ -44,6 +48,7 @@ public:
 
     float m_editingTextRepeatTimer;
     float m_scrollTime;
+    float m_directionRepeatTimer;
 
     // unsnapped percentage of the geode::SliderNode being adjusted
     std::optional<float> m_sliderPercent;

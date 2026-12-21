@@ -1,6 +1,10 @@
 # Controllable
 ## v1.1.0
 - Update to Geometry Dash 2.2091 and Geode v6
+- The left joystick now moves the selection instead of the mouse
+- Holding a direction keeps moving the selection, with settings for how long
+to wait before and between each move
+- Hold Y or R3 to scroll down, and X or L3 to scroll up
 - Add support for Geode's new buttons, toggles, text inputs and sliders
 - Replace Custom Keybinds support with support for GD and Geode keybinds in levels
 - Draw the outline using Geode's overlay manager, so other mods' overlays no

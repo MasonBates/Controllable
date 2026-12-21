@@ -19,6 +19,7 @@ cl::Manager::Manager()
 
     , m_editingTextRepeatTimer(0.f)
     , m_scrollTime(0.f)
+    , m_directionRepeatTimer(0.f)
     , m_outlineNode(nullptr) {}
 
 cl::Manager& cl::Manager::get() {
@@ -58,6 +59,10 @@ void cl::Manager::updateSettings() {
 
     m_navigationCaretRepeatInterval = GET_SETTING(double, "navigation-caret-repeat-interval");
     m_navigationReverseScroll = GET_SETTING(bool, "navigation-reverse-scroll");
+    m_navigationButtonScroll = GET_SETTING(bool, "navigation-button-scroll");
+    m_navigationRepeat = GET_SETTING(bool, "navigation-repeat");
+    m_navigationRepeatDelay = GET_SETTING(double, "navigation-repeat-delay");
+    m_navigationRepeatInterval = GET_SETTING(double, "navigation-repeat-interval");
 
     m_controllerTriggerDeadzone = GET_SETTING(int64_t, "controller-trigger-deadzone") / 100.f;
     m_controllerJoystickDeadzone = GET_SETTING(int64_t, "controller-joystick-deadzone") / 100.f;
@@ -281,6 +286,20 @@ void cl::Manager::update(float dt) {
     // scrolling
     if (!cl::utils::isPlayingLevel()) {
         auto y = g_controller.getRightJoystick().y;
+
+        // face buttons act like the right joystick being pushed all the way
+        if (
+            m_navigationButtonScroll
+            && y <= m_controllerJoystickDeadzone && y >= -m_controllerJoystickDeadzone
+            && !cl::utils::isKeybindPopupOpen()
+        ) {
+            auto& state = g_controller.m_state;
+            bool down = state.m_buttonY || state.m_joyRight;
+            bool up = state.m_buttonX || state.m_joyLeft;
+            if (down && !up) y = -1.f;
+            else if (up && !down) y = 1.f;
+        }
+
         if (y > m_controllerJoystickDeadzone || y < -m_controllerJoystickDeadzone) {
             float scroll = -y;
             if (m_navigationReverseScroll) {
@@ -294,6 +313,23 @@ void cl::Manager::update(float dt) {
         } else {
             m_scrollTime = 0.f;
         }
+    }
+
+    // keep moving the selection while a direction is held
+    // pressDirection ignores this when in a level, a slider or a text input
+    if (
+        m_navigationRepeat
+        && directionPressed == GamepadDirection::None
+        && directionPressing != GamepadDirection::None
+        && !cl::utils::directionIsSecondaryJoystick(directionPressing)
+    ) {
+        m_directionRepeatTimer += dt;
+        if (m_directionRepeatTimer >= m_navigationRepeatDelay) {
+            m_directionRepeatTimer -= m_navigationRepeatInterval;
+            pressDirection(directionPressing, false);
+        }
+    } else {
+        m_directionRepeatTimer = 0.f;
     }
 
     // general direction and button inputs

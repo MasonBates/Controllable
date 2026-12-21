@@ -45,6 +45,11 @@ public:
     GamepadDirection directionPressed();
     GamepadButton gamepadButtonPressed();
 
+    GamepadDirection joystickDirection(
+        float x, float y, float deadzone,
+        GamepadDirection up, GamepadDirection down, GamepadDirection left, GamepadDirection right
+    );
+
     cocos2d::CCPoint getLeftJoystick();
     cocos2d::CCPoint getRightJoystick();
 
