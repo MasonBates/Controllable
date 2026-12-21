@@ -1,2 +1,0 @@
-# ignore steamworks in language statistics
-lib/steamworks/* linguist-vendored

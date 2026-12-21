@@ -3,6 +3,10 @@
 #include "enums.hpp"
 #include "globals.hpp"
 #include "Controller.hpp"
+<<<<<<< HEAD
+=======
+#include <alphalaneous.alphas_geode_utils/include/Utils.h>
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
 #include <NodeIdentification.hpp>
 #include <chrono>
 
@@ -128,16 +132,22 @@ bool cl::utils::canFocus(cocos2d::CCNode* node, bool doOffscreenChecks) {
     auto asButton = geode::cast::typeinfo_cast<cocos2d::CCMenuItem*>(node);
     auto asInput = geode::cast::typeinfo_cast<CCTextInputNode*>(node);
     auto asDialogLayer = geode::cast::typeinfo_cast<DialogLayer*>(node);
+<<<<<<< HEAD
     auto asGeodeButton = geode::cast::typeinfo_cast<geode::Button*>(node);
     auto asGeodeInput = geode::cast::typeinfo_cast<geode::TextInput*>(node);
     auto asGeodeSlider = geode::cast::typeinfo_cast<geode::SliderNode*>(node);
+=======
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
     if (
            (asButton && asButton->isEnabled())
         || (asInput && asInput->isTouchEnabled())
         || (asDialogLayer)
+<<<<<<< HEAD
         || (asGeodeButton && asGeodeButton->isEnabled())
         || (asGeodeInput && asGeodeInput->isEnabled())
         || (asGeodeSlider && asGeodeSlider->isEnabled() && !asGeodeSlider->isReadOnly())
+=======
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
     ) {
         return true;
     }
@@ -155,11 +165,16 @@ cocos2d::CCRect cl::utils::getNodeBoundingBox(cocos2d::CCNode* node) {
 
     auto rect = cocos2d::CCRect{ bl.x, bl.y, tr.x - bl.x, tr.y - bl.y };
 
+<<<<<<< HEAD
     // textinputs are so silly (geode ones are normal though)
     if (
         cl::utils::getFocusableNodeType(node) == FocusableNodeType::TextInput
         && !cl::utils::textInputIsFromGeode(node)
     ) {
+=======
+    // textinputs are so silly
+    if (cl::utils::getFocusableNodeType(node) == FocusableNodeType::TextInput) {
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
         rect.origin.y -= rect.size.height / 2.f;
 
         // adjust for middle aligned text inputs
@@ -169,10 +184,19 @@ cocos2d::CCRect cl::utils::getNodeBoundingBox(cocos2d::CCNode* node) {
             geode::log::warn("Getting bounding box of text input that is not a CCTextInputNode!");
         }
 
+<<<<<<< HEAD
         // these are so CHUNKY
         auto fixedHeight = rect.size.height * .7f;
         rect.origin.y += (rect.size.height - fixedHeight) / 2.f;
         rect.size.height = fixedHeight;
+=======
+        // non geode textinputs are so CHUNKY
+        if (!cl::utils::textInputIsFromGeode(node)) {
+            auto fixedHeight = rect.size.height * .7f;
+            rect.origin.y += (rect.size.height - fixedHeight) / 2.f;
+            rect.size.height = fixedHeight;
+        }
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
     }
 
     if (std::string_view(node->getID()) == "copy-username-button") {
@@ -530,6 +554,7 @@ bool cl::utils::isPlayingLevel() {
 }
 
 bool cl::utils::isKeybindPopupOpen() {
+<<<<<<< HEAD
     // gd is waiting for a key
     if (cocos2d::CCKeyboardDispatcher::get()->getCaptureMode()) return true;
 
@@ -537,11 +562,26 @@ bool cl::utils::isKeybindPopupOpen() {
     for (auto child : geode::cocos::CCArrayExt<cocos2d::CCNode*>(cocos2d::CCScene::get()->getChildren())) {
         auto name = geode::cocos::getObjectName(child);
         if (name == "KeybindCapturePopup" || name == "KeybindEditPopup") return true;
+=======
+    for (auto child : geode::cocos::CCArrayExt<cocos2d::CCNode*>(cocos2d::CCScene::get()->getChildren())) {
+        auto nodeName = AlphaUtils::Cocos::getClassName(child);
+
+        if (nodeName == "EnterBindLayer") {
+            auto layer = static_cast<cocos2d::CCLayer*>(child->getChildren()->objectAtIndex(0));
+            auto label = layer->getChildByType<cocos2d::CCLabelBMFont*>(1);
+            if (label && label->getOpacity() == 155) {
+                return true; // it wants a keybind right now
+            }
+
+            return false; // it doesn't
+        }
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
     }
 
     return false;
 }
 
+<<<<<<< HEAD
 // both keybind popups need a button to be pressed to confirm the keybind, so
 // always keep A and the left joystick for navigating there
 // (gd doesnt let you press A to bind it either)
@@ -571,6 +611,8 @@ bool cl::utils::isControllerKey(cocos2d::enumKeyCodes key) {
         || (key >= cocos2d::CONTROLLER_L3 && key <= cocos2d::CONTROLLER2_R3);
 }
 
+=======
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
 bool cl::utils::isNodeOffscreen(cocos2d::CCNode *node) {
     if (!node) return true;
 
@@ -722,6 +764,7 @@ bool cl::utils::interactWithFocusableElement(cocos2d::CCNode* node, FocusInterac
                 }
 
                 return true;
+<<<<<<< HEAD
             } else if (auto cast = geode::cast::typeinfo_cast<geode::Button*>(node)) {
                 switch (interaction) {
                     case FocusInteractionType::Unselect:
@@ -740,6 +783,10 @@ bool cl::utils::interactWithFocusableElement(cocos2d::CCNode* node, FocusInterac
                 return true;
             } else {
                 geode::log::warn("Was interacting with button that is not a CCMenuItem or geode::Button!");
+=======
+            } else {
+                geode::log::warn("Was interacting with button that is not a CCMenuItem!");
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
                 return false;
             }
         }
@@ -774,6 +821,7 @@ bool cl::utils::interactWithFocusableElement(cocos2d::CCNode* node, FocusInterac
                 cast->ccTouchBegan(touch, nullptr);
 
                 return true;
+<<<<<<< HEAD
             } else if (auto cast = geode::cast::typeinfo_cast<geode::TextInput*>(node)) {
                 switch (interaction) {
                     case FocusInteractionType::Unselect:
@@ -789,6 +837,10 @@ bool cl::utils::interactWithFocusableElement(cocos2d::CCNode* node, FocusInterac
                 return true;
             } else {
                 geode::log::warn("Was interacting with text input that is not a CCTextInputNode or geode::TextInput!");
+=======
+            } else {
+                geode::log::warn("Was interacting with text input that is not a CCTextInputNode!");
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
                 return false;
             }
         }
@@ -811,6 +863,7 @@ bool cl::utils::interactWithFocusableElement(cocos2d::CCNode* node, FocusInterac
                 return false;
             }
         }
+<<<<<<< HEAD
 
         // only for geode::SliderNode, a SliderThumb is a button
         case FocusableNodeType::Slider: {
@@ -840,6 +893,8 @@ bool cl::utils::interactWithFocusableElement(cocos2d::CCNode* node, FocusInterac
                 return false;
             }
         }
+=======
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
     }
 
     // pretty sure this log will crash :fire:
@@ -852,6 +907,7 @@ FocusableNodeType cl::utils::getFocusableNodeType(cocos2d::CCNode* node) {
     if (node->getUserObject("is-button"_spr)) return FocusableNodeType::Button;
     if (node->getUserObject("is-text-input"_spr)) return FocusableNodeType::TextInput;
     if (node->getUserObject("is-dialog-layer"_spr)) return FocusableNodeType::DialogLayer;
+<<<<<<< HEAD
     if (node->getUserObject("is-slider"_spr)) return FocusableNodeType::Slider;
     return FocusableNodeType::Unknown;
 }
@@ -877,6 +933,13 @@ float cl::utils::snapSliderPercent(geode::SliderNode* slider, float percent) {
 // its from gd or geode
 void cl::utils::moveTextCaret(cocos2d::enumKeyCodes key) {
     cocos2d::CCIMEDispatcher::sharedDispatcher()->dispatchInsertText("a", 1, key);
+=======
+    return FocusableNodeType::Unknown;
+}
+
+bool cl::utils::buttonIsActuallySliderThumb(cocos2d::CCNode* button) {
+    return geode::cast::typeinfo_cast<SliderThumb*>(button);
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
 }
 
 // this is used for any time a child is a popup but is added to the current
@@ -898,7 +961,16 @@ bool cl::utils::shouldTreatParentAsImportant(cocos2d::CCNode* child) {
 bool cl::utils::shouldNotTreatAsPopup(cocos2d::CCNode* child) {
     if (child->getChildrenCount() == 0) return true;
 
+<<<<<<< HEAD
     // mods that have persistent layers with buttons but dont use overlaymanager
+=======
+    auto persistedNodes = geode::SceneManager::get()->getPersistedNodes();
+    if (std::find(persistedNodes.begin(), persistedNodes.end(), child) != persistedNodes.end()) {
+        return true;
+    }
+
+    // mods that have persistent layers with buttons but dont use persistent nodes
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
     static constexpr std::array<std::string_view, 4> ids = {
         "itzkiba.better_progression/tier-popup",
         "thesillydoggo.qolmod/QOLModButton",
@@ -939,7 +1011,11 @@ bool cl::utils::shouldForceIncludeShadow(cocos2d::CCNode* node) {
     if (id == "right-chest") return true;
 
     // sliderthumbs look a bit ass
+<<<<<<< HEAD
     if (cl::utils::isSlider(node)) return true;
+=======
+    if (cl::utils::buttonIsActuallySliderThumb(node)) return true;
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
 
     // check user object
     if (node->getUserObject("force-shadowed-selection"_spr)) return true;
@@ -1007,7 +1083,13 @@ bool cl::utils::shouldForceUseLegacySelection(cocos2d::CCNode* node) {
 }
 
 bool cl::utils::textInputIsFromGeode(cocos2d::CCNode* node) {
+<<<<<<< HEAD
     return geode::cast::typeinfo_cast<geode::TextInput*>(node);
+=======
+    if (!node->getParent()) return false;
+    if (geode::cast::typeinfo_cast<geode::TextInput*>(node->getParent())) return true;
+    return false;
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
 }
 
 std::pair<cocos2d::CCPoint, cocos2d::CCPoint> cl::utils::getRectCorners(cocos2d::CCRect& rect) {
@@ -1020,7 +1102,11 @@ std::pair<cocos2d::CCPoint, cocos2d::CCPoint> cl::utils::getRectCorners(cocos2d:
 std::unordered_map<std::string_view, std::chrono::time_point<std::chrono::steady_clock>> cl::utils::g_timers = {};
 
 void cl::utils::timeStart(std::string_view label) {
+<<<<<<< HEAD
     auto begin = std::chrono::steady_clock::now();
+=======
+    auto begin = std::chrono::high_resolution_clock::now();
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
     cl::utils::g_timers[label] = begin;
 }
 
@@ -1031,7 +1117,11 @@ long long cl::utils::timeEnd(std::string_view label) {
     }
 
     auto begin = cl::utils::g_timers[label];
+<<<<<<< HEAD
     auto end = std::chrono::steady_clock::now();
+=======
+    auto end = std::chrono::high_resolution_clock::now();
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
     auto time = std::chrono::duration_cast<std::chrono::milliseconds>(end - begin).count();
 
     // if it takes more than 60ms, warn

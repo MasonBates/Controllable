@@ -3,8 +3,11 @@
 #include "shaders.hpp"
 #include "Controller.hpp"
 #include "utils.hpp"
+<<<<<<< HEAD
 #include <Geode/ui/OverlayManager.hpp>
 #include <Geode/utils/Keyboard.hpp>
+=======
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
 #include <RenderTexture.hpp>
 
 // rest of the members are settings and can stay uninitialised
@@ -18,8 +21,12 @@ cl::Manager::Manager()
     , m_forceSelectionIncludeShadow(false)
 
     , m_editingTextRepeatTimer(0.f)
+<<<<<<< HEAD
     , m_scrollTime(0.f)
     , m_outlineNode(nullptr) {}
+=======
+    , m_scrollTime(0.f) {}
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
 
 cl::Manager& cl::Manager::get() {
     static cl::Manager& instance = *new cl::Manager;
@@ -28,11 +35,18 @@ cl::Manager& cl::Manager::get() {
 
 void cl::Manager::init() {
     // note: this will be called multiple times if multiple settings are changed
+<<<<<<< HEAD
     geode::listenForAllSettingChanges([this](std::string_view, std::shared_ptr<geode::SettingV3>){
         updateSettings();
         m_settingsChangedThisFrame = true;
     });
 
+=======
+   geode::listenForAllSettingChanges([this](std::string_view key, std::shared_ptr<geode::SettingV3> setting){
+    updateSettings();
+    m_settingsChangedThisFrame = true;
+});
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
     updateSettings();
 
     cocos2d::CCScheduler::get()->scheduleUpdateForTarget(this, 0, false);
@@ -133,12 +147,33 @@ void cl::Manager::update(float dt) {
     m_settingsChangedThisFrame = false;
 
 #ifndef GEODE_IS_MOBILE
+<<<<<<< HEAD
     // tell gd no controller connected to prevent ui showing up
     bool connected = g_controller.m_connected && !m_otherRemoveGDIcons;
     auto application = cocos2d::CCApplication::get();
     application->m_pControllerHandler->m_controllerConnected = connected;
     application->m_pController2Handler->m_controllerConnected = false;
     application->m_bControllerConnected = connected;
+=======
+    auto application = cocos2d::CCApplication::get();
+    application->m_pControllerHandler->m_controllerConnected = g_controller.m_connected;
+    application->m_pController2Handler->m_controllerConnected = false;
+    application->m_bControllerConnected = g_controller.m_connected;
+#endif
+
+    // call ck callback if needed
+    if (g_ckCallback && cocos2d::CCScene::get()) {
+        (g_ckTarget->*g_ckCallback)(dt);
+    }
+
+#ifndef GEODE_IS_MOBILE
+    // tell gd no controller connected to prevent ui showing up
+    if (m_otherRemoveGDIcons) {
+        application->m_pControllerHandler->m_controllerConnected = false;
+        application->m_pController2Handler->m_controllerConnected = false;
+        application->m_bControllerConnected = false;
+    }
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
 #endif
 
     if (!cocos2d::CCScene::get()) return;
@@ -212,9 +247,13 @@ void cl::Manager::update(float dt) {
     }
 
     // slider shenanigans
+<<<<<<< HEAD
     if (!g_isAdjustingSlider) {
         m_sliderPercent = std::nullopt;
     } else {
+=======
+    if (g_isAdjustingSlider) {
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
         float slide = g_controller.getLeftJoystick().x;
 
         if (buttonPressing == GamepadButton::Left) {
@@ -223,6 +262,7 @@ void cl::Manager::update(float dt) {
             slide = 1.f;
         }
 
+<<<<<<< HEAD
         if (auto slider = geode::cast::typeinfo_cast<geode::SliderNode*>(g_button.data())) {
             // setting the percentage always calls the slider's callback
             if (slide != 0.f) {
@@ -232,21 +272,37 @@ void cl::Manager::update(float dt) {
                 slider->setPercent(cl::utils::snapSliderPercent(slider, *m_sliderPercent));
             }
         } else if (auto cast = geode::cast::typeinfo_cast<SliderThumb*>(g_button.data())) {
+=======
+        auto cast = geode::cast::typeinfo_cast<SliderThumb*>(g_button.data());
+        if (!cast) {
+            geode::log::warn("Was editing slider but not focused on a SliderThumb!");
+            g_isAdjustingSlider = false;
+        } else {
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
             auto slider = static_cast<Slider*>(cast->getParent()->getParent());
             float newValue = cast->getValue() + slide * dt;
             newValue = std::max(0.f, std::min(newValue, 1.f));
             slider->setValue(newValue);
             slider->m_touchLogic->m_thumb->activate(); // update value
+<<<<<<< HEAD
         } else {
             geode::log::warn("Was editing slider but not focused on a slider!");
             g_isAdjustingSlider = false;
+=======
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
         }
     }
 
     // text tshenanigans
     if (g_isEditingText) {
+<<<<<<< HEAD
         if (cl::utils::getFocusableNodeType(g_button) != FocusableNodeType::TextInput) {
             geode::log::warn("Was editing text but not focused on a text input!");
+=======
+        auto cast = geode::cast::typeinfo_cast<CCTextInputNode*>(g_button.data());
+        if (!cast) {
+            geode::log::warn("Was editing text but not focused on a CCTextInputNode!");
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
             g_isEditingText = false;
         } else {
             // use text repeat timer for pressing buttons, but if we've just pressed
@@ -259,19 +315,32 @@ void cl::Manager::update(float dt) {
                 auto simpleDirection = cl::utils::simplifyGamepadDirection(directionPressing);
 
                 if (simpleDirection == Direction::Left) {
+<<<<<<< HEAD
                     cl::utils::moveTextCaret(cocos2d::enumKeyCodes::KEY_Left);
                 } else if (simpleDirection == Direction::Right) {
                     cl::utils::moveTextCaret(cocos2d::enumKeyCodes::KEY_Right);
+=======
+                    cast->onTextFieldInsertText(nullptr, "", 0, cocos2d::enumKeyCodes::KEY_Left);
+                } else if (simpleDirection == Direction::Right) {
+                    cast->onTextFieldInsertText(nullptr, "", 0, cocos2d::enumKeyCodes::KEY_Right);
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
                 }
             } else {
                 // just pressed - ignore timer
                 auto simpleDirection = cl::utils::simplifyGamepadDirection(directionPressed);
 
                 if (simpleDirection == Direction::Left) {
+<<<<<<< HEAD
                     cl::utils::moveTextCaret(cocos2d::enumKeyCodes::KEY_Left);
                     m_editingTextRepeatTimer = -.1f;
                 } else if (simpleDirection == Direction::Right) {
                     cl::utils::moveTextCaret(cocos2d::enumKeyCodes::KEY_Right);
+=======
+                    cast->onTextFieldInsertText(nullptr, "", 0, cocos2d::enumKeyCodes::KEY_Left);
+                    m_editingTextRepeatTimer = -.1f;
+                } else if (simpleDirection == Direction::Right) {
+                    cast->onTextFieldInsertText(nullptr, "", 0, cocos2d::enumKeyCodes::KEY_Right);
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
                     m_editingTextRepeatTimer = -.1f;
                 }
             }
@@ -318,7 +387,15 @@ void cl::Manager::update(float dt) {
 }
 
 void cl::Manager::pressDirection(GamepadDirection direction, bool allowFallback) {
+<<<<<<< HEAD
     if (cl::utils::shouldPassToGD(direction)) {
+=======
+    if (
+        cl::utils::isPlayingLevel()
+        || cl::utils::isKeybindPopupOpen()
+        || cl::utils::directionIsSecondaryJoystick(direction)
+    ) {
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
         if (allowFallback) fallbackToGD(GamepadButton::None, direction, true);
         return;
     }
@@ -363,9 +440,19 @@ void cl::Manager::pressDirection(GamepadDirection direction, bool allowFallback)
 
 // this only exists for the fallback
 void cl::Manager::depressDirection(GamepadDirection direction) {
+<<<<<<< HEAD
     // this does nothing if the press was never passed to gd. always try though,
     // since a popup couldve opened in a level while this was being held
     fallbackToGD(GamepadButton::None, direction, false);
+=======
+    if (
+        cl::utils::isPlayingLevel()
+        || cl::utils::isKeybindPopupOpen()
+        || cl::utils::directionIsSecondaryJoystick(direction)
+    ) {
+        fallbackToGD(GamepadButton::None, direction, false);
+    }
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
 }
 
 cocos2d::CCNode* cl::Manager::attemptFindButton(Direction direction, cocos2d::CCRect rect, std::vector<cocos2d::CCNode*> buttons) {
@@ -500,7 +587,11 @@ cocos2d::CCNode* cl::Manager::attemptFindButton(Direction direction, cocos2d::CC
 void cl::Manager::pressButton(GamepadButton button, bool allowFallback) {
     if (LevelEditorLayer::get()) return;
 
+<<<<<<< HEAD
     if (cl::utils::shouldPassToGD(button)) {
+=======
+    if (cl::utils::isPlayingLevel() || cl::utils::isKeybindPopupOpen()) {
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
         // forward to cckeyboarddispatcher for gd built in handling
         if (allowFallback) fallbackToGD(button, GamepadDirection::None, true);
         return;
@@ -512,8 +603,13 @@ void cl::Manager::pressButton(GamepadButton button, bool allowFallback) {
         cl::utils::interactWithFocusableElement(g_button, FocusInteractionType::Select);
     } else if (button == GamepadButton::B && !g_isAdjustingSlider && !g_isEditingText) {
         // B button simulates escape key
+<<<<<<< HEAD
         cocos2d::CCKeyboardDispatcher::get()->dispatchKeyboardMSG(cocos2d::enumKeyCodes::KEY_Escape, true, false, geode::utils::getInputTimestamp());
     }
+=======
+        cocos2d::CCKeyboardDispatcher::get()->dispatchKeyboardMSG(cocos2d::enumKeyCodes::KEY_Escape, true, false);
+    } cocos2d::CCKeyboardDispatcher::get()->dispatchKeyboardMSG(cocos2d::enumKeyCodes::KEY_Escape, true, false, 0.0);
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
 }
 
 void cl::Manager::depressButton(GamepadButton button, bool allowFallback) {
@@ -529,7 +625,11 @@ void cl::Manager::depressButton(GamepadButton button, bool allowFallback) {
     if (allowFallback) fallbackToGD(button, GamepadDirection::None, false);
 
     // **only** use fallback if we're playing level etc
+<<<<<<< HEAD
     if (cl::utils::shouldPassToGD(button)) {
+=======
+    if (cl::utils::isPlayingLevel() || cl::utils::isKeybindPopupOpen()) {
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
         return;
     }
 
@@ -539,7 +639,11 @@ void cl::Manager::depressButton(GamepadButton button, bool allowFallback) {
 
         // select slider if we aren't and this is a slider
         // deselect slider if we are
+<<<<<<< HEAD
         if (cl::utils::isSlider(g_button)) {
+=======
+        if (cl::utils::buttonIsActuallySliderThumb(g_button)) {
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
             g_isAdjustingSlider = !g_isAdjustingSlider;
             if (!g_isAdjustingSlider) {
                 cl::utils::interactWithFocusableElement(g_button, FocusInteractionType::Unselect);
@@ -574,7 +678,11 @@ void cl::Manager::depressButton(GamepadButton button, bool allowFallback) {
         }
 
         // else simulate escape key
+<<<<<<< HEAD
         cocos2d::CCKeyboardDispatcher::get()->dispatchKeyboardMSG(cocos2d::enumKeyCodes::KEY_Escape, false, false, geode::utils::getInputTimestamp());
+=======
+        cocos2d::CCKeyboardDispatcher::get()->dispatchKeyboardMSG(cocos2d::enumKeyCodes::KEY_Escape, false, false);
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
     } else if (button == GamepadButton::L) {
         // press any left buttons onscreen
         auto left = cl::utils::findNavArrow(NavigationArrowType::Left);
@@ -590,7 +698,11 @@ void cl::Manager::depressButton(GamepadButton button, bool allowFallback) {
 
 #define CONTROLLER_CASE(gamepadBtn, cocosBtn) \
     case gamepadBtn: \
+<<<<<<< HEAD
         sendKeyToGD(cocos2d::enumKeyCodes::cocosBtn, down); \
+=======
+        cocos2d::CCKeyboardDispatcher::get()->dispatchKeyboardMSG(cocos2d::enumKeyCodes::cocosBtn, down, false); \
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
         break;
 
 void cl::Manager::fallbackToGD(GamepadButton button, GamepadDirection direction, bool down) {
@@ -609,8 +721,14 @@ void cl::Manager::fallbackToGD(GamepadButton button, GamepadDirection direction,
         CONTROLLER_CASE(GamepadButton::Down, CONTROLLER_Down)
         CONTROLLER_CASE(GamepadButton::Left, CONTROLLER_Left)
         CONTROLLER_CASE(GamepadButton::Right, CONTROLLER_Right)
+<<<<<<< HEAD
         CONTROLLER_CASE(GamepadButton::JoyLeft, CONTROLLER_L3)
         CONTROLLER_CASE(GamepadButton::JoyRight, CONTROLLER_R3)
+=======
+        // cocos doesnt support pressing down the joysticks this is so sad
+        CONTROLLER_CASE(GamepadButton::JoyLeft, KEY_None)
+        CONTROLLER_CASE(GamepadButton::JoyRight, KEY_None)
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
         case GamepadButton::None: break;
     }
 
@@ -633,6 +751,7 @@ void cl::Manager::fallbackToGD(GamepadButton button, GamepadDirection direction,
 
 #undef CONTROLLER_CASE
 
+<<<<<<< HEAD
 void cl::Manager::sendKeyToGD(cocos2d::enumKeyCodes key, bool down) {
     // the d-pad is both a button and a direction so it ends up here twice, and
     // releases get sent regardless of if the press was
@@ -676,6 +795,11 @@ void cl::Manager::updateDrawNode() {
         m_outlineNode->removeFromParent();
         m_outlineNode = nullptr;
     }
+=======
+void cl::Manager::updateDrawNode() {
+    auto director = cocos2d::CCDirector::get();
+    director->setNotificationNode(nullptr);
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
 
     // dont draw outline if we have no bloody button to begin with
     if (!g_button) return;
@@ -769,7 +893,12 @@ void cl::Manager::updateDrawNode() {
             }
         }
 
+<<<<<<< HEAD
         m_outlineNode = overlay;
+=======
+        overlay->setUserObject("is-special-and-important-notification-node"_spr, cocos2d::CCBool::create(true));
+        director->setNotificationNode(overlay);
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
     } else {
         auto winSize = director->getWinSizeInPixels();
 
@@ -789,8 +918,14 @@ void cl::Manager::updateDrawNode() {
         overlay->render.capture(g_button);
         g_button->m_sTransform = origTransform;
 
+<<<<<<< HEAD
         m_outlineNode = overlay->sprite.data();
     }
 
     geode::OverlayManager::get()->addChild(m_outlineNode, 1000);
+=======
+        overlay->sprite->setUserObject("is-special-and-important-notification-node"_spr, cocos2d::CCBool::create(true));
+        director->setNotificationNode(overlay->sprite);
+    }
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
 }

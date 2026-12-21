@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
     "geode": "6.1.0",
     "gd": {
         "win": "2.2091",
@@ -8,6 +9,17 @@
     },
 
     "version": "v1.1.0",
+=======
+    "geode": "5.5.3",
+    "gd": {
+        "win": "2.2081",
+        "android": "2.2081",
+        "mac": "2.2081",
+        "ios": "2.2081"
+    },
+
+    "version": "v1.0.8",
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
     "id": "undefined0.controllable",
     "name": "Controllable",
     "developer": "undefined0",
@@ -26,13 +38,22 @@
     "incompatibilities": {
         "firee.deck": {
             "version": "1.0.0",
+<<<<<<< HEAD
             "breaking": true
+=======
+            "importance": "breaking"
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
         }
     },
 
 	"dependencies": {
+<<<<<<< HEAD
 		"alphalaneous.alphas_geode_utils": "v1.3.0-beta.4",
         "geode.node-ids": "v1.25.1"
+=======
+		"alphalaneous.alphas_geode_utils": "v1.2.4",
+        "geode.node-ids": "v1.23.3"
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
 	},
 
     "api": {

@@ -1,6 +1,9 @@
 #pragma once
+<<<<<<< HEAD
 #include <Geode/Geode.hpp>
 #include <Windows.h>
+=======
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
 #include <steamworks/isteaminput.h>
 
 using SteamInput_t = ISteamInput*(*)();

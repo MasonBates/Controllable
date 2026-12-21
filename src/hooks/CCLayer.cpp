@@ -10,7 +10,11 @@ void HookedCCLayer::onEnter() {
         // clear editing text or adjusting slider
         if (g_button) {
             if (cl::utils::getFocusableNodeType(g_button) == FocusableNodeType::TextInput) g_isEditingText = false;
+<<<<<<< HEAD
             if (cl::utils::isSlider(g_button)) g_isAdjustingSlider = false;
+=======
+            if (cl::utils::buttonIsActuallySliderThumb(g_button)) g_isAdjustingSlider = false;
+>>>>>>> b55b13b6e427c2e0f05e97e2e68b6d5d3d9f8072
         }
 
         // clear current button so we can find a new one if this is a child of
